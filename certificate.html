@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="card card-compact p-4">
+      <h3>Certificate Details</h3>
+      <dl class="row mt-4">
+        <dt class="col-sm-4">Candidate</dt>
+        <dd class="col-sm-8">{{ cert.candidate_name or 'Unknown' }}</dd>
+
+        <dt class="col-sm-4">Certificate ID</dt>
+        <dd class="col-sm-8">{{ cert.certificate_id or 'N/A' }}</dd>
+
+        <dt class="col-sm-4">Course</dt>
+        <dd class="col-sm-8">{{ cert.course_name or 'Unknown' }}</dd>
+
+        <dt class="col-sm-4">Organization</dt>
+        <dd class="col-sm-8">{{ cert.organization or 'Unknown' }}</dd>
+
+        <dt class="col-sm-4">Status</dt>
+        <dd class="col-sm-8"><span class="badge bg-{{ 'success' if cert.status == 'Verified' else 'danger' if cert.status == 'Suspicious' else 'warning text-dark' }}">{{ cert.status }}</span></dd>
+
+        <dt class="col-sm-4">Risk Score</dt>
+        <dd class="col-sm-8">{{ cert.risk_score or 0 }}</dd>
+
+        <dt class="col-sm-4">Uploaded</dt>
+        <dd class="col-sm-8">{{ cert.uploaded_at.strftime('%Y-%m-%d %H:%M') if cert.uploaded_at else 'N/A' }}</dd>
+      </dl>
+      <div class="mt-4">
+        <a class="btn btn-primary" href="{{ url_for('download_file', filename=cert.file_name) }}">Download File</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-compact p-4">
+      <h5>Metadata Analysis</h5>
+      <ul class="list-group list-group-flush mt-3">
+        <li class="list-group-item"><strong>Type:</strong> {{ cert.metadata.type }}</li>
+        <li class="list-group-item"><strong>Created:</strong> {{ cert.metadata.created or 'N/A' }}</li>
+        <li class="list-group-item"><strong>Modified:</strong> {{ cert.metadata.modified or 'N/A' }}</li>
+        <li class="list-group-item"><strong>Author:</strong> {{ cert.metadata.author or 'N/A' }}</li>
+        <li class="list-group-item"><strong>Software:</strong> {{ cert.metadata.software or 'N/A' }}</li>
+      </ul>
+      {% if cert.metadata.flags %}
+      <div class="mt-3">
+        <h6>Flags</h6>
+        <ul>
+          {% for flag in cert.metadata.flags %}
+          <li>{{ flag }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

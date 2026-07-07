@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-compact p-4">
+      <h3 class="mb-4">Upload Certificate</h3>
+      <form method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Candidate Name</label>
+            <input class="form-control" name="candidate_name" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Certificate ID</label>
+            <input class="form-control" name="certificate_id" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Course Name</label>
+            <input class="form-control" name="course_name" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Organization</label>
+            <input class="form-control" name="organization" placeholder="{{ current_role == 'organization' and current_user or '' }}" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Date</label>
+            <input class="form-control" type="date" name="date" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Optional QR Data</label>
+            <input class="form-control" name="qr_data" placeholder="Paste QR payload if available" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Certificate File</label>
+            <input type="file" class="form-control" name="file" accept=".pdf,.png,.jpg,.jpeg" required />
+          </div>
+        </div>
+        <div class="mt-4">
+          <button class="btn btn-primary" type="submit">Upload & Analyze</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

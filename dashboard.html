@@ -1,0 +1,110 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-compact p-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h5>Total Certificates</h5>
+          <h2>{{ total_certificates }}</h2>
+        </div>
+        <span class="badge bg-primary status-badge">Overview</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-compact p-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h5>Verified</h5>
+          <h2>{{ verified }}</h2>
+        </div>
+        <span class="badge bg-success status-badge">Safe</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-compact p-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h5>Suspicious</h5>
+          <h2>{{ suspicious }}</h2>
+        </div>
+        <span class="badge bg-danger status-badge">Alert</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-compact p-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h5>Pending</h5>
+          <h2>{{ pending }}</h2>
+        </div>
+        <span class="badge bg-warning text-dark status-badge">Review</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row gy-4 mt-4">
+  <div class="col-lg-8">
+    <div class="card card-compact p-4">
+      <h5>Recent Uploads</h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Certificate ID</th>
+              <th>Status</th>
+              <th>Uploaded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cert in recent %}
+            <tr>
+              <td>{{ cert.candidate_name or 'Unknown' }}</td>
+              <td>{{ cert.certificate_id or 'N/A' }}</td>
+              <td><span class="badge bg-{{ 'success' if cert.status == 'Verified' else 'danger' if cert.status == 'Suspicious' else 'warning text-dark' }}">{{ cert.status }}</span></td>
+              <td>{{ cert.uploaded_at.strftime('%Y-%m-%d') if cert.uploaded_at else 'N/A' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-compact p-4">
+      <h5>Quick Insights</h5>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">Total verified certificates: <strong>{{ verified }}</strong></li>
+        <li class="list-group-item">Suspicious certificates: <strong>{{ suspicious }}</strong></li>
+        <li class="list-group-item">Pending review: <strong>{{ pending }}</strong></li>
+        {% if organizations is defined %}
+        <li class="list-group-item">Organizations onboarded: <strong>{{ organizations }}</strong></li>
+        {% endif %}
+        {% if issued is defined %}
+        <li class="list-group-item">Issued by your org: <strong>{{ issued }}</strong></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-lg-6">
+    <div class="card card-compact p-4">
+      <h5>Status Distribution</h5>
+      <canvas class="chart-canvas" data-type="doughnut" data-labels='["Verified","Suspicious","Pending"]' data-values='[{{ verified }},{{ suspicious }},{{ pending }}]'></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-compact p-4">
+      <h5>Recent Uploads</h5>
+      <canvas class="chart-canvas" data-type="bar" data-labels='["Verified","Suspicious","Pending"]' data-values='[{{ verified }},{{ suspicious }},{{ pending }}]'></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}

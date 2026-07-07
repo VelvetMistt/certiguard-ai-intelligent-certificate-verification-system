@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-compact p-4 mb-4">
+      <h3 class="mb-4">Verify Certificate</h3>
+      <form method="post">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-8">
+            <label class="form-label">Certificate ID</label>
+            <input class="form-control" name="certificate_id" placeholder="Enter the certificate ID" required />
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="card card-compact p-4">
+      <h4>Verification Result</h4>
+      <p><strong>Candidate:</strong> {{ result.candidate_name or 'Unknown' }}</p>
+      <p><strong>Course:</strong> {{ result.course_name or 'Unknown' }}</p>
+      <p><strong>Organization:</strong> {{ result.organization or 'Unknown' }}</p>
+      <p><strong>Status:</strong> <span class="badge bg-{{ 'success' if result.status == 'Verified' else 'danger' if result.status == 'Suspicious' else 'warning text-dark' }}">{{ result.status }}</span></p>
+      <p><strong>Risk Score:</strong> {{ result.risk_score or 0 }}</p>
+      <a href="{{ url_for('certificate_detail', certificate_id=result._id) }}" class="btn btn-outline-primary">View Details</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

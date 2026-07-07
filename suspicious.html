@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card card-compact p-4">
+  <h3>Suspicious Certificates</h3>
+  <div class="table-responsive mt-4">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Certificate ID</th>
+          <th>Organization</th>
+          <th>Risk Score</th>
+          <th>Uploaded</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cert in certificates %}
+        <tr>
+          <td>{{ cert.candidate_name or 'Unknown' }}</td>
+          <td>{{ cert.certificate_id or 'N/A' }}</td>
+          <td>{{ cert.organization or 'Unknown' }}</td>
+          <td>{{ cert.risk_score or 0 }}</td>
+          <td>{{ cert.uploaded_at.strftime('%Y-%m-%d') if cert.uploaded_at else 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

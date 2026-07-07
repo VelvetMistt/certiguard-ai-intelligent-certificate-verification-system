@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="hero rounded-4 mb-5">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold">AI-Assisted Certificate Verification Portal</h1>
+        <p class="lead mt-3">Securely verify digital certificates with QR scanning, OCR extraction, metadata checks, and AI-assisted consistency scoring.</p>
+        <div class="mt-4">
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+          <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Sign In</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <div class="card card-hero p-5 shadow-lg">
+          <h3>Verification dashboard</h3>
+          <p class="text-muted">Track certificate status, suspicious findings, and recent activity with professional visual reports.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card card-compact p-4 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Smart QR Validation</h5>
+        <p class="card-text">Read QR codes from certificates and validate certificate ID, organization, and issuance date.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-compact p-4 h-100">
+      <div class="card-body">
+        <h5 class="card-title">OCR Data Extraction</h5>
+        <p class="card-text">Extract name, course, certificate ID, and date from uploaded documents using Tesseract OCR.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-compact p-4 h-100">
+      <div class="card-body">
+        <h5 class="card-title">AI Consistency Analysis</h5>
+        <p class="card-text">Run AI-assisted checks to spot suspicious formatting, altered dates, or mismatched names.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

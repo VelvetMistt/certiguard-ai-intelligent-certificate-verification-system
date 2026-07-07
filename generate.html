@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-compact p-4">
+      <h3 class="mb-4">Generate Certificate</h3>
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Candidate Name</label>
+            <input class="form-control" name="candidate_name" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Certificate ID</label>
+            <input class="form-control" name="certificate_id" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Course Name</label>
+            <input class="form-control" name="course_name" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-control" name="date" required />
+          </div>
+        </div>
+        <div class="mt-4">
+          <button class="btn btn-primary" type="submit">Generate PDF</button>
+          {% if download_url %}
+          <a href="{{ download_url }}" class="btn btn-outline-success ms-2">Download Certificate</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
